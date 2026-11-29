@@ -31,7 +31,8 @@ services:
       ALLOW_REGISTRATION: ${ALLOW_REGISTRATION:-false}
     ports:
       # Host port is configurable so it cannot collide with other apps on the Pi.
-      - "${API_PORT:-5001}:8080"
+      # Loopback only: the Cloudflare tunnel connects locally.
+      - "127.0.0.1:${API_PORT:-5001}:8080"
     depends_on:
       db:
         condition: service_healthy
